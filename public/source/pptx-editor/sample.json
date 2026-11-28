@@ -1,0 +1,17 @@
+{
+    "name": "PPTX Editor",
+    "directory": "pptx-editor",
+    "type": "new",
+    "category": "PPTX Viewers & Editors",
+    "ftName": "pptx-editor",
+    "hideOnDevice": true,
+    "samples": [
+        {
+            "url": "default",
+            "name": "Default Functionalities",
+            "type": "new",
+            "category": "PPTX Editor",
+            "description": "This example demonstrates how to view, present, navigate, and print PowerPoint presentations (PPTX) online using the PPTX editor."
+        }
+    ]
+}
