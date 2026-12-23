@@ -1,0 +1,113 @@
+<template>
+    <div class="control-section">
+        <div class="sample-container">
+            <div class="col-lg-9 default-section">
+                <div class="content-wrapper">
+                    <ejs-pptxeditor
+                        ref="editor"
+                        id="container"
+                        documentPath="https://cdn.syncfusion.com/content/pptxeditor/Sample.pptx">
+                    </ejs-pptxeditor>
+                </div>
+            </div>
+            <div class="col-lg-3 property-section">
+                <div class="property-panel-header">Customize Ribbon</div>
+                <div class="content-wrapper">
+                    <ejs-checkbox id="showHomeTab" title="Show/Hide the Home tab" label="Show/Hide Home Tab" :checked="true" :change="homeTabChange"></ejs-checkbox>
+                </div><br />
+                <div class="content-wrapper">
+                    <ejs-checkbox id="showClipboard" title="Show/Hide the Clipboard group in Home tab" label="Show/Hide Clipboard Group" :checked="true" :change="clipboardGroupChange"></ejs-checkbox>
+                </div><br />
+                <div class="content-wrapper">
+                    <ejs-checkbox id="showBold" title="Show/Hide the Bold item in Home tab" label="Show/Hide Bold Item" :checked="true" :change="boldItemChange"></ejs-checkbox>
+                </div><br />
+                <div class="content-wrapper">
+                    <ejs-checkbox id="enableCopy" title="Enable/Disable the Copy item in Home tab" label="Enable/Disable Copy Item" :checked="true" :change="copyItemChange"></ejs-checkbox>
+                </div><br />
+            </div>
+        </div>
+        <div id="action-description">
+            <p>This example shows how to customize the PPTX Editor's Ribbon UI by showing or hiding tabs and groups, and enabling or disabling items.</p>
+        </div>
+        <div id="description">
+            <p>
+                The PowerPoint-style Ribbon UI in the PPTX Editor provides a high level of customization, allowing you to adapt the built-in tabs, groups, and commands to fit your application's unique requirements. This example demonstrates how to customize the ribbon in the PPTX Editor by showing or hiding tabs and groups, and enabling or disabling items.
+            </p>
+            <p><strong>Key Features</strong></p>
+            <p>The PPTX Editor Ribbon UI allows you to:</p>
+            <ul>
+                <li>Personalize built-in tabs, groups, and items.</li>
+                <li>Show or hide existing ribbon tabs such as the Home tab.</li>
+                <li>Show or hide existing groups such as Clipboard group in the Home tab.</li>
+                <li>Show or hide specific items such as the Bold item in the Home tab.</li>
+                <li>Enable or disable specific items such as the Copy item in the Home tab.</li>
+            </ul>
+
+            <p><strong>Documentation Links</strong></p>
+            <ul>
+                <li>
+                    <p style="display: block">
+                        <a target="_blank" rel="noopener noreferrer" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/overview">Getting Started</a>
+                    </p>
+                </li>
+               <li>
+                    <p style="display: block">
+                        <a target="_blank" rel="noopener noreferrer" href="https://help.syncfusion.com/document-processing/powerpoint/pptx-editor/vue/customize-ribbon">Ribbon Customization</a>
+                    </p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</template>
+
+<script>
+import {
+    PptxEditorComponent,
+    Toolbar,
+    ThumbnailView,
+    Magnification,
+    Navigation,
+    Print,
+    SlideShow,
+    RibbonTabId,
+    RibbonGroupId,
+    RibbonItemId,
+    Editor
+} from '@syncfusion/ej2-vue-pptxeditor';
+import { CheckBoxComponent } from '@syncfusion/ej2-vue-buttons';
+
+/**
+ * Ribbon customization PPTX editor sample
+ */
+export default {
+    name: 'pptx-editor-ribbon-customization',
+    components: {
+        'ejs-pptxeditor': PptxEditorComponent,
+        'ejs-checkbox': CheckBoxComponent
+    },
+    provide: {
+        pptxeditor: [Toolbar, ThumbnailView, Magnification, Navigation, Print, SlideShow, Editor]
+    },
+    methods: {
+        getEditor() {
+            return this.$refs.editor.ej2Instances;
+        },
+        homeTabChange(args) {
+            const editor = this.getEditor();
+            if (args.checked) { editor.showRibbonTab(RibbonTabId.Home); } else { editor.hideRibbonTab(RibbonTabId.Home); }
+        },
+        clipboardGroupChange(args) {
+            const editor = this.getEditor();
+            if (args.checked) { editor.showRibbonGroup(RibbonGroupId.Clipboard); } else { editor.hideRibbonGroup(RibbonGroupId.Clipboard); }
+        },
+        boldItemChange(args) {
+            const editor = this.getEditor();
+            if (args.checked) { editor.showRibbonItem(RibbonItemId.FontBold); } else { editor.hideRibbonItem(RibbonItemId.FontBold); }
+        },
+        copyItemChange(args) {
+            const editor = this.getEditor();
+            if (args.checked) { editor.enableRibbonItem(RibbonItemId.Copy); } else { editor.disableRibbonItem(RibbonItemId.Copy); }
+        }
+    }
+};
+</script>

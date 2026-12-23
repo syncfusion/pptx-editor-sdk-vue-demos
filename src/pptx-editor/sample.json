@@ -1,17 +1,90 @@
 {
     "name": "PPTX Editor",
     "directory": "pptx-editor",
-    "type": "new",
     "category": "PPTX Viewers & Editors",
     "ftName": "pptx-editor",
+    "type": "new",
     "hideOnDevice": true,
     "samples": [
         {
             "url": "default",
             "name": "Default Functionalities",
+            "order": "01",
             "type": "new",
             "category": "PPTX Editor",
             "description": "This example demonstrates how to view, present, navigate, and print PowerPoint presentations (PPTX) online using the PPTX editor."
+        },
+        {
+            "url": "ribbon-customization",
+            "name": "Ribbon Customization",
+            "order": "02",
+            "type": "new",
+            "category": "Customization",
+            "description": "This example demonstrates how to customize the PPTX Editor ribbon by showing or hiding tabs and groups, and enabling or disabling items."
+        },
+        {
+            "url": "slide-navigation",
+            "name": "Slide Navigation",
+            "order": "03",
+            "category": "Navigation",
+            "description": "This example demonstrates how to navigate PowerPoint presentation slides programmatically using navigation controls and direct slide number input.",
+            "type": "new"
+        },
+        {
+            "url": "slide-show-view",
+            "name": "SlideShow View",
+            "order": "04",
+            "category": "View",
+            "description": "This example demonstrates how to launch the slide show inside the presentation area, not the full browser window.",
+            "type": "new"
+        },
+        {
+            "url": "slide-presenter-view",
+            "name": "Presenter View",
+            "order": "04",
+            "category": "View",
+            "description": "This example demonstrates how to launch the presenter view inside the presentation area, not the full browser window.",
+            "type": "new"
+        },
+        {
+            "url": "document-list",
+            "name": "Document List",
+            "order": "05",
+            "category": "File Management",
+            "description": "This example displays PowerPoint presentations in a list and opens them in view-only or editing mode.",
+            "type": "new"
+        },
+        {
+            "url": "notes-editing",
+            "name": "Notes Editing",
+            "order": "06",
+            "category": "Editing Features",
+            "description": "This example demonstrates how to view and edit slide notes using the Notes pane, which is displayed by default when the presentation is loaded.",
+            "type": "new"
+        },
+        {
+            "url": "paragraph-formatting",
+            "name": "Paragraph Formatting",
+            "order": "06",
+            "category": "Editing Features",
+            "description": "This example demonstrates paragraph formatting options in the PPTX Editor, such as indentation and text alignment.",
+            "type": "new"
+        },
+        {
+            "url": "shapes",
+            "name": "Shapes",
+            "order": "06",
+            "category": "Editing Features",
+            "description": "This example demonstrates how to select, move, resize, and delete shapes such as rectangles and rounded rectangles in the PPTX Editor.",
+            "type": "new"
+        },
+        {
+            "url": "view-only",
+            "name": "View Only",
+            "order": "07",
+            "category": "View Only",
+            "description": "This example demonstrates how to view, navigate, present, print, and export PowerPoint presentations (PPTX) online in view-only mode using the PPTX Editor.",
+            "type": "new"
         }
     ]
 }
